@@ -38,6 +38,9 @@ dependencies {
     modImplementation name: 'satin-2.0.0'
     modImplementation name: 'sodium-fabric-0.6.13+mc1.21.1'
 
+    implementation 'org.java-websocket:Java-WebSocket:1.5.3'
+    include 'org.java-websocket:Java-WebSocket:1.5.3'
+
     include name: 'satin-2.0.0'
     include name: 'IAS-Fabric-1.21.1-9.0.4'
     include name: 'baritone-api-fabric-1.11.2'
