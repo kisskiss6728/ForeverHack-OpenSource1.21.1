@@ -1,0 +1,106 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/forever.accesswidener")
+}
+
+repositories {
+    flatDir {
+        dirs 'lib'
+    }
+    mavenCentral()
+    maven {
+        url "https://oss.sonatype.org/content/repositories/snapshots"
+    }
+    maven {
+        url "https://packages.jetbrains.team/maven/p/skija/maven"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    modImplementation name: 'baritone-api-fabric-1.11.2'
+    modImplementation name: 'nether-pathfinder-1.4.1'
+    modImplementation name: 'IAS-Fabric-1.21.1-9.0.4'
+    modImplementation name: 'satin-2.0.0'
+    modImplementation name: 'sodium-fabric-0.6.13+mc1.21.1'
+
+    include name: 'satin-2.0.0'
+    include name: 'IAS-Fabric-1.21.1-9.0.4'
+    include name: 'baritone-api-fabric-1.11.2'
+    include name: 'sodium-fabric-0.6.13+mc1.21.1'
+
+    implementation 'org.jetbrains.skija:skija-shared:0.93.6'
+    include 'org.jetbrains.skija:skija-shared:0.93.6'
+    implementation 'org.jetbrains.skija:skija-windows:0.93.6'
+    include 'org.jetbrains.skija:skija-windows:0.93.6'
+
+    implementation 'com.google.zxing:core:3.5.2'
+    include 'com.google.zxing:core:3.5.2'
+
+    implementation 'org.bytedeco:javacv:1.5.12'
+    include 'org.bytedeco:javacv:1.5.12'
+    implementation 'org.bytedeco:javacpp:1.5.12'
+    include 'org.bytedeco:javacpp:1.5.12'
+    implementation 'org.bytedeco:ffmpeg:7.1.1-1.5.12'
+    include 'org.bytedeco:ffmpeg:7.1.1-1.5.12'
+    runtimeOnly group: 'org.bytedeco', name: 'ffmpeg', version: '7.1.1-1.5.12', classifier: 'windows-x86_64'
+    include group: 'org.bytedeco', name: 'ffmpeg', version: '7.1.1-1.5.12', classifier: 'windows-x86_64'
+
+    implementation 'com.google.code.gson:gson:2.11.0'
+    include 'com.google.code.gson:gson:2.11.0'
+
+    implementation 'net.java.dev.jna:jna:5.17.0'
+    include 'net.java.dev.jna:jna:5.17.0'
+
+    implementation 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+    include 'com.googlecode.soundlibs:jlayer:1.0.1.4'
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.base.archivesName.get()}" }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+    }
+}

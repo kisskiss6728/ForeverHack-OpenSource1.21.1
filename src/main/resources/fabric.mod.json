@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "forever",
+  "version": "${version}",
+  "name": "Forever",
+  "description": "Why ForeverClient On Top",
+  "authors": [
+    "ForeverHack Contributors"
+  ],
+  "accessWidener": "forever.accesswidener",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "nacho.Forever"
+    ]
+  },
+  "mixins": [
+    "forever.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.21.1",
+    "java": ">=17"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}
