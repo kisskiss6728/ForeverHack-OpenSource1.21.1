@@ -15,7 +15,7 @@
   },
   "client": {
     "server": {
-      "address": "2b2t.xin",
+      "address": "example.com",
       "port": 25565
     },
     "connectionProxy": {
